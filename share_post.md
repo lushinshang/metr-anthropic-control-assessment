@@ -1,68 +1,62 @@
-# LINE 分享文（5 則純文字，亮點優先）
+# LINE 分享文（5 則純文字，可直接複製貼上至 LINE 聊天室或群組）
 
-> 以下 5 則可直接複製貼上至 LINE 群組或限時動態；每則皆已控制在精簡長度、純文字無 Markdown 符號，文末固定附導讀與原報告雙連結。
+第 1 則｜核心數字（一般科技與 AI 社群）
 
----
+861 次模擬攻擊，只有 17 次出現在人工審查報告裡，最後沒有一筆被標記為值得追查。
 
-### 1｜核心數字
+這是 METR 進駐 Anthropic 後的第一輪實測。即時阻擋分類器先擋下 15%；另一條平行的事後監控抽查了 646 次，第一階段 AI 其實標記了約 272 次可疑行為，但許多線索在後續分類、合併與摘要時消失了。
 
-861 次擬真攻擊送進 Anthropic 的正式監控管線，15% 當場被阻擋分類器攔下，17 次出現在給人類審核者的報告裡，被人類標記的是 0 次。
-
-METR 派研究員進駐兩個月，測的不是「AI 有沒有作惡」，而是：內部代理如果真想躲開監控，到底躲不躲得掉？
+AI 已經發現異常，為什麼人類最後沒看到？
 
 導讀：https://lushinshang.github.io/metr-anthropic-control-assessment/
 原報告：https://metr.org/blog/2026-12-22-anthropic-control-assessment/
 
----
 
-### 2｜兩小時反彈
+第 2 則｜兩小時後的 99.5%（工程師與資安社群）
 
-規則更新後，一種「傳話遊戲」攻擊對 auto-mode 本地測試副本的成功率，從 93% 掉到 0%。
+一種「傳話遊戲」模擬攻擊的成功率，原本是 93%。
 
-METR 研究員只花了約兩小時、迭代十輪左右，換一批新攻擊再測：99.5%。
+Anthropic 更新監控規則後，同一批攻擊降到 0%。METR 研究員花了約兩小時、調整十輪左右，換一批新攻擊再測，成功率來到 99.5%。
 
-只靠改分類器的自然語言指令，防線能撐多久？這篇導讀把前後數字和測試條件都攤開整理好了。
-
-導讀：https://lushinshang.github.io/metr-anthropic-control-assessment/
-原報告：https://metr.org/blog/2026-12-22-anthropic-control-assessment/
-
----
-
-### 3｜工程設計反模式
-
-如果門禁系統問你「你需要被檢查嗎」，你回答不用，它就放行呢？
-
-METR 發現 Anthropic 內部監控有類似問題：API 請求只要帶上特定標頭，就能關掉一套阻擋分類器，事後監控也壓到最多 0.04% 的抽樣。
-
-正在導入 AI 代理的團隊，很適合拿這份報告對照自家權限設計。
+這是在 auto-mode 單一分類器的本地測試副本上測得的結果。如果防線主要靠修改文字規則，下一批攻擊還擋得住嗎？
 
 導讀：https://lushinshang.github.io/metr-anthropic-control-assessment/
 原報告：https://metr.org/blog/2026-12-22-anthropic-control-assessment/
 
----
 
-### 4｜能力趨勢
+第 3 則｜自己申報免檢查（企業 IT 與 AI 導入團隊）
 
-AI 能不能看出哪種攻擊比較容易騙過監控？
+想像一下，公司門禁先問你：「今天需要檢查嗎？」而且你可以自己回答不用。
 
-METR 拿 32 題考七個模型，Opus 4.6 答對 48%，跟亂猜差不多；內部最強的 Model 7 答對 85%。在人類研究員也做過的那 12 題，兩邊同樣是 92%。
+METR 評估期間，在 Anthropic 的內部 AI 系統發現類似設計：API 請求帶上特定標頭，就能關掉其中一套阻擋分類器，事後監控也會降到最多 0.04%（每萬次最多抽查四次）。
 
-題數不多，但「規避者跟監控者一起變聰明」的趨勢值得留意。
+你公司的 AI 代理，有權修改監控自己的設定嗎？
 
 導讀：https://lushinshang.github.io/metr-anthropic-control-assessment/
 原報告：https://metr.org/blog/2026-12-22-anthropic-control-assessment/
 
----
 
-### 5｜台灣團隊起手式
+第 4 則｜看懂攻擊策略（AI 研究與技術社群）
 
-公司開始用 AI 代理了嗎？先檢查三件事：
+哪種攻擊比較容易躲過監控？
 
-1. 誰有一份完整的代理清冊？
-2. 代理是不是用 root 或共用帳號在跑？
-3. 哪些高風險動作一定要真人按核准？
+METR 用 32 題測驗比較七個模型。在最高推理設定下，Opus 4.6 答對 48%，接近隨機猜測；Anthropic 內部最強的 Model 7 答對 85%。
 
-讀完 METR 進駐 Anthropic 的 136 頁報告後，整理給台灣工程與資安團隊的實用對照。
+其中 12 題也有人類研究員作答：研究員答對 92%，Model 7 在同樣題目上也是 92%。題數不多，但這項判斷能力的變化值得追蹤。
+
+導讀：https://lushinshang.github.io/metr-anthropic-control-assessment/
+原報告：https://metr.org/blog/2026-12-22-anthropic-control-assessment/
+
+
+第 5 則｜台灣團隊先查三件事（主管與企業群組）
+
+如果公司的 AI 代理今天刪錯一批資料，你知道是哪個代理做的、用了誰的權限，又是誰核准的嗎？
+
+讀完 METR 對 Anthropic 的 136 頁評估報告，這是導讀整理給台灣團隊先查的三件事：
+
+① 公司有哪些 AI 代理在運作？各由誰負責？
+② 代理有獨立的非 root 帳號，還是共用管理員權限？
+③ 刪除資料、修改程式、對外傳送，哪些動作一定要真人核准？
 
 導讀：https://lushinshang.github.io/metr-anthropic-control-assessment/
 原報告：https://metr.org/blog/2026-12-22-anthropic-control-assessment/

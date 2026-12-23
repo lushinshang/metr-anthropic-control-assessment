@@ -378,6 +378,19 @@ html[data-theme="dark"] .ce-tag {
 <script data-polish>
 (function () {
   var root = document.getElementById("control-explorer");
+  if (!root) {
+    // Markdown builders escape raw HTML tags inside <p>; locate the placeholder paragraph and replace it safely.
+    var ps = document.querySelectorAll("p");
+    for (var pIdx = 0; pIdx < ps.length; pIdx++) {
+      var txt = (ps[pIdx].textContent || "").trim();
+      if (txt.indexOf('id="control-explorer"') !== -1 || txt === "[CONTROL_EXPLORER]") {
+        root = document.createElement("div");
+        root.id = "control-explorer";
+        ps[pIdx].parentNode.replaceChild(root, ps[pIdx]);
+        break;
+      }
+    }
+  }
   if (!root) return;
 
   var DATA = [
