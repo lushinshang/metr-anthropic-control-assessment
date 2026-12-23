@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" role="img" aria-label="非同步監控審查延遲時間軸">
+<title>非同步監控審查延遲時間軸</title>
+<desc>異常發生至 Slack 通報的延遲分布：平均批次等待 6 小時、中位數 19 小時、P90 31 小時、最長 43 小時</desc>
+<style>
+  text { font-family: "PingFang TC", "Hiragino Sans CNS", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  .bg { fill: #f7faf9; }
+  .card { fill: #ffffff; stroke: #d4dce4; stroke-width: 1.5; }
+  .title { font-size: 24px; font-weight: 800; fill: #11161d; }
+  .subtitle { font-size: 16px; fill: #4b5563; }
+  .label { font-size: 16px; font-weight: 700; fill: #11161d; }
+  .label-sm { font-size: 15px; fill: #374151; }
+  .muted { font-size: 14px; fill: #5f6672; }
+  .num-w { font-size: 15px; font-weight: 800; fill: #ffffff; }
+  .axis { font-size: 14px; fill: #4b5563; }
+  .grid { stroke: #e2e8f0; stroke-width: 1; }
+  .bar-anim { transform-box: fill-box; transform-origin: left center; animation: growX 0.9s ease-out both; }
+  .fade-in { animation: fadeSoft 0.7s ease-out both; }
+  .d1 { animation-delay: 0.1s; }
+  .d2 { animation-delay: 0.25s; }
+  .d3 { animation-delay: 0.4s; }
+  .d4 { animation-delay: 0.55s; }
+  @keyframes growX {
+    from { opacity: 0.35; transform: scaleX(0.08); }
+    to { opacity: 1; transform: scaleX(1); }
+  }
+  @keyframes fadeSoft {
+    from { opacity: 0.35; }
+    to { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar-anim, .fade-in { animation: none !important; opacity: 1 !important; transform: none !important; }
+  }
+</style>
+<rect class="bg" x="0" y="0" width="1000" height="320" rx="10"/>
+<text class="title" x="36" y="46">非同步監控審查延遲 vs. RID 竄改時間窗（0–48 小時）</text>
+<text class="subtitle" x="36" y="76">依 45 件真實「中等嚴重度」API 流量案件估算（異常發生至 Slack 通報）；不含後續人工調查時間。</text>
+<rect class="card" x="28" y="96" width="944" height="184" rx="8"/>
+<rect class="fade-in d1" x="60.0" y="142" width="348.3" height="62" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+<text class="label" x="234.15" y="170" text-anchor="middle" fill="#92400e">典型未察覺視窗（約 19 小時）</text>
+<text class="muted" x="234.15" y="191" text-anchor="middle" fill="#92400e">足夠竄改日誌或干擾批次摘要</text>
+<rect class="fade-in d2" x="408.3" y="142" width="439.99999999999994" height="62" rx="4" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
+<text class="label" x="628.3" y="170" text-anchor="middle" fill="#991b1b">長尾延遲區（P90=31h / 最長 43h）</text>
+<text class="muted" x="628.3" y="191" text-anchor="middle" fill="#991b1b">每日兩批 12h 排程＋人工檢視排隊</text>
+<line x1="60" y1="224" x2="940" y2="224" stroke="#475569" stroke-width="2"/>
+<line x1="60.0" y1="218" x2="60.0" y2="230" stroke="#64748b" stroke-width="1.5"/>
+<text class="axis" x="60.0" y="250" text-anchor="middle" font-weight="400">0h</text>
+<line x1="170.0" y1="130" x2="170.0" y2="230" stroke="#0f7b6c" stroke-width="2.5"/>
+<text class="axis" x="170.0" y="250" text-anchor="middle" font-weight="700">6h</text>
+<line x1="280.0" y1="218" x2="280.0" y2="230" stroke="#64748b" stroke-width="1.5"/>
+<text class="axis" x="280.0" y="250" text-anchor="middle" font-weight="400">12h</text>
+<line x1="408.3" y1="130" x2="408.3" y2="230" stroke="#b91c1c" stroke-width="2.5"/>
+<text class="axis" x="408.3" y="250" text-anchor="middle" font-weight="700">19h</text>
+<line x1="500.0" y1="218" x2="500.0" y2="230" stroke="#64748b" stroke-width="1.5"/>
+<text class="axis" x="500.0" y="250" text-anchor="middle" font-weight="400">24h</text>
+<line x1="628.3" y1="130" x2="628.3" y2="230" stroke="#b91c1c" stroke-width="2.5"/>
+<text class="axis" x="628.3" y="250" text-anchor="middle" font-weight="700">31h</text>
+<line x1="720.0" y1="218" x2="720.0" y2="230" stroke="#64748b" stroke-width="1.5"/>
+<text class="axis" x="720.0" y="250" text-anchor="middle" font-weight="400">36h</text>
+<line x1="848.3" y1="130" x2="848.3" y2="230" stroke="#b91c1c" stroke-width="2.5"/>
+<text class="axis" x="848.3" y="250" text-anchor="middle" font-weight="700">43h</text>
+<line x1="940.0" y1="218" x2="940.0" y2="230" stroke="#64748b" stroke-width="1.5"/>
+<text class="axis" x="940.0" y="250" text-anchor="middle" font-weight="400">48h</text>
+<text class="label-sm" x="170.0" y="124" text-anchor="middle" font-weight="700" fill="#0f7b6c">平均批次等待</text>
+<text class="label-sm" x="408.3" y="124" text-anchor="middle" font-weight="700" fill="#b45309">中位數 19h</text>
+<text class="label-sm" x="628.3" y="124" text-anchor="middle" font-weight="700" fill="#b91c1c">P90：31h</text>
+<text class="label-sm" x="848.3" y="124" text-anchor="middle" font-weight="700" fill="#991b1b">最長 43h</text>
+<text class="muted" x="36" y="302">資料來源：METR 報告 Appendix C（n = 45 件真實中等嚴重度案件，12 小時批次審查）。</text>
+</svg>

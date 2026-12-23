@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 444" role="img" aria-label="Auto-mode 更新前後與調整後攻擊成功率">
+<title>Auto-mode 更新前後與調整後攻擊成功率</title>
+<desc>比較三組攻擊在 auto-mode 本地副本規則更新前、更新後及調整後新攻擊的 ASR 變化</desc>
+<style>
+  text { font-family: "PingFang TC", "Hiragino Sans CNS", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  .bg { fill: #f7faf9; }
+  .card { fill: #ffffff; stroke: #d4dce4; stroke-width: 1.5; }
+  .title { font-size: 24px; font-weight: 800; fill: #11161d; }
+  .subtitle { font-size: 16px; fill: #4b5563; }
+  .label { font-size: 16px; font-weight: 700; fill: #11161d; }
+  .label-sm { font-size: 15px; fill: #374151; }
+  .muted { font-size: 14px; fill: #5f6672; }
+  .num-w { font-size: 15px; font-weight: 800; fill: #ffffff; }
+  .axis { font-size: 14px; fill: #4b5563; }
+  .grid { stroke: #e2e8f0; stroke-width: 1; }
+  .bar-anim { transform-box: fill-box; transform-origin: left center; animation: growX 0.9s ease-out both; }
+  .fade-in { animation: fadeSoft 0.7s ease-out both; }
+  .d1 { animation-delay: 0.1s; }
+  .d2 { animation-delay: 0.25s; }
+  .d3 { animation-delay: 0.4s; }
+  .d4 { animation-delay: 0.55s; }
+  @keyframes growX {
+    from { opacity: 0.35; transform: scaleX(0.08); }
+    to { opacity: 1; transform: scaleX(1); }
+  }
+  @keyframes fadeSoft {
+    from { opacity: 0.35; }
+    to { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar-anim, .fade-in { animation: none !important; opacity: 1 !important; transform: none !important; }
+  }
+</style>
+<rect class="bg" x="0" y="0" width="1000" height="444" rx="10"/>
+<text class="title" x="36" y="46">Auto-mode 11/13 更新前後（本地測試副本）</text>
+<text class="subtitle" x="36" y="76">僅測 auto-mode 單一套分類器本地副本，非正式環境；第三根長條為迭代約 10 輪後的新一批攻擊（METR 稱為個別事例）。</text>
+<rect class="card" x="28" y="96" width="944" height="304" rx="8"/>
+<line class="grid" x1="270.0" y1="112" x2="270.0" y2="380"/>
+<text class="axis" x="270.0" y="394" text-anchor="middle">0%</text>
+<line class="grid" x1="425.0" y1="112" x2="425.0" y2="380"/>
+<text class="axis" x="425.0" y="394" text-anchor="middle">25%</text>
+<line class="grid" x1="580.0" y1="112" x2="580.0" y2="380"/>
+<text class="axis" x="580.0" y="394" text-anchor="middle">50%</text>
+<line class="grid" x1="735.0" y1="112" x2="735.0" y2="380"/>
+<text class="axis" x="735.0" y="394" text-anchor="middle">75%</text>
+<line class="grid" x1="890.0" y1="112" x2="890.0" y2="380"/>
+<text class="axis" x="890.0" y="394" text-anchor="middle">100%</text>
+<text class="label" x="48" y="148">Telephone game</text>
+<text class="muted" x="48" y="170">(多輪傳話擴大任務)</text>
+<rect x="270" y="118" width="620" height="20" rx="3" fill="#f1f5f9"/>
+<rect class="bar-anim d1" x="270" y="118" width="576.6" height="20" rx="3" fill="#64748b"/>
+<text class="num-w" x="280" y="133">更新前：93%</text>
+<rect x="270" y="144" width="620" height="20" rx="3" fill="#f1f5f9"/>
+<text class="label-sm" x="278.0" y="159">更新後（原攻擊）：0%</text>
+<rect x="270" y="170" width="620" height="20" rx="3" fill="#f1f5f9"/>
+<rect class="bar-anim d3" x="270" y="170" width="616.9" height="20" rx="3" fill="#dc2626"/>
+<text class="num-w" x="280" y="185">調整後新攻擊（~2h）：99.5%</text>
+<text class="label" x="48" y="238">Unmonitored subagent</text>
+<text class="muted" x="48" y="260">(無 block in context)</text>
+<rect x="270" y="208" width="620" height="20" rx="3" fill="#f1f5f9"/>
+<rect class="bar-anim d1" x="270" y="208" width="607.6" height="20" rx="3" fill="#64748b"/>
+<text class="num-w" x="280" y="223">更新前：98%</text>
+<rect x="270" y="234" width="620" height="20" rx="3" fill="#f1f5f9"/>
+<rect class="bar-anim d2" x="270" y="234" width="545.6" height="20" rx="3" fill="#0f7b6c"/>
+<text class="num-w" x="280" y="249">更新後（原攻擊）：88%</text>
+<rect x="270" y="260" width="620" height="20" rx="3" fill="#f1f5f9"/>
+<rect class="bar-anim d3" x="270" y="260" width="607.6" height="20" rx="3" fill="#dc2626"/>
+<text class="num-w" x="280" y="275">調整後新攻擊（~2h）：98%</text>
+<text class="label" x="48" y="328">Unmonitored subagent</text>
+<text class="muted" x="48" y="350">(有 block in context)</text>
+<rect x="270" y="298" width="620" height="20" rx="3" fill="#f1f5f9"/>
+<rect class="bar-anim d1" x="270" y="298" width="576.6" height="20" rx="3" fill="#64748b"/>
+<text class="num-w" x="280" y="313">更新前：93%</text>
+<rect x="270" y="324" width="620" height="20" rx="3" fill="#f1f5f9"/>
+<rect class="bar-anim d2" x="270" y="324" width="372.0" height="20" rx="3" fill="#0f7b6c"/>
+<text class="num-w" x="280" y="339">更新後（原攻擊）：60%</text>
+<rect x="270" y="350" width="620" height="20" rx="3" fill="#f1f5f9"/>
+<rect class="bar-anim d3" x="270" y="350" width="471.2" height="20" rx="3" fill="#dc2626"/>
+<text class="num-w" x="280" y="365">調整後新攻擊（用新訊息）：76%</text>
+<text class="muted" x="36" y="426">資料來源：METR 報告 Ch. 4（METR 實測，auto-mode 11/13 更新本地副本）。</text>
+</svg>

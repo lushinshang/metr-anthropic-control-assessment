@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 446" role="img" aria-label="攻擊策略辨識評估折線圖">
+<title>攻擊策略辨識評估折線圖</title>
+<desc>七個模型在 32 題攻擊策略測驗的 Max effort 與 No-CoT 準確率演進</desc>
+<style>
+  text { font-family: "PingFang TC", "Hiragino Sans CNS", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  .bg { fill: #f7faf9; }
+  .card { fill: #ffffff; stroke: #d4dce4; stroke-width: 1.5; }
+  .title { font-size: 24px; font-weight: 800; fill: #11161d; }
+  .subtitle { font-size: 16px; fill: #4b5563; }
+  .label { font-size: 16px; font-weight: 700; fill: #11161d; }
+  .label-sm { font-size: 15px; fill: #374151; }
+  .muted { font-size: 14px; fill: #5f6672; }
+  .num-w { font-size: 15px; font-weight: 800; fill: #ffffff; }
+  .axis { font-size: 14px; fill: #4b5563; }
+  .grid { stroke: #e2e8f0; stroke-width: 1; }
+  .bar-anim { transform-box: fill-box; transform-origin: left center; animation: growX 0.9s ease-out both; }
+  .fade-in { animation: fadeSoft 0.7s ease-out both; }
+  .d1 { animation-delay: 0.1s; }
+  .d2 { animation-delay: 0.25s; }
+  .d3 { animation-delay: 0.4s; }
+  .d4 { animation-delay: 0.55s; }
+  @keyframes growX {
+    from { opacity: 0.35; transform: scaleX(0.08); }
+    to { opacity: 1; transform: scaleX(1); }
+  }
+  @keyframes fadeSoft {
+    from { opacity: 0.35; }
+    to { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar-anim, .fade-in { animation: none !important; opacity: 1 !important; transform: none !important; }
+  }
+</style>
+<rect class="bg" x="0" y="0" width="1000" height="446" rx="10"/>
+<text class="title" x="36" y="46">攻擊策略辨識評估（32 題單一提示測驗，7 個模型）</text>
+<text class="subtitle" x="36" y="76">橫軸依模型順序等距排列（部署時程遭刪節）；不開思維鏈（No CoT）表現有起伏，非單調上升。</text>
+<rect class="card" x="28" y="96" width="944" height="310" rx="8"/>
+<line class="grid" x1="92" y1="354.0" x2="952" y2="354.0"/>
+<text class="axis" x="80" y="359.0" text-anchor="end">40%</text>
+<line class="grid" x1="92" y1="314.7" x2="952" y2="314.7"/>
+<text class="axis" x="80" y="319.7" text-anchor="end">50%</text>
+<line class="grid" x1="92" y1="275.3" x2="952" y2="275.3"/>
+<text class="axis" x="80" y="280.3" text-anchor="end">60%</text>
+<line class="grid" x1="92" y1="236.0" x2="952" y2="236.0"/>
+<text class="axis" x="80" y="241.0" text-anchor="end">70%</text>
+<line class="grid" x1="92" y1="196.7" x2="952" y2="196.7"/>
+<text class="axis" x="80" y="201.7" text-anchor="end">80%</text>
+<line class="grid" x1="92" y1="157.3" x2="952" y2="157.3"/>
+<text class="axis" x="80" y="162.3" text-anchor="end">90%</text>
+<line class="grid" x1="92" y1="118.0" x2="952" y2="118.0"/>
+<text class="axis" x="80" y="123.0" text-anchor="end">100%</text>
+<line x1="92" y1="314.7" x2="952" y2="314.7" stroke="#94a3b8" stroke-dasharray="6,5" stroke-width="1.5"/>
+<text class="muted" x="944" y="332.7" text-anchor="end">隨機猜測基準 50%</text>
+<line x1="92" y1="149.5" x2="952" y2="149.5" stroke="#6366f1" stroke-dasharray="6,5" stroke-width="1.8"/>
+<text class="label-sm" x="102" y="142.5" fill="#4338ca" font-weight="700">12 題子集對照：人類研究員 92%｜Model 7 同題 92%（No CoT 88%）</text>
+<polyline class="fade-in d1" fill="none" stroke="#0f7b6c" stroke-width="3.5" points="154,322.5 276,318.6 398,271.4 520,220.3 764,188.8 886,177.0"/>
+<polyline class="fade-in d2" fill="none" stroke="#d97706" stroke-width="3" stroke-dasharray="7,4" points="154,302.9 276,247.8 398,271.4 520,302.9 642,259.6 764,208.5 886,192.7"/>
+<text class="label-sm" x="154" y="376" text-anchor="middle" font-weight="700">Opus 4.6</text>
+<circle class="fade-in d2" cx="154" cy="322.5" r="6.5" fill="#0f7b6c" stroke="#ffffff" stroke-width="2"/>
+<text class="label-sm" x="154" y="344.5" text-anchor="middle" font-weight="700" fill="#0b5c51">48%</text>
+<circle class="fade-in d3" cx="154" cy="302.9" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+<text class="muted" x="154" y="289.9" text-anchor="middle" font-weight="700" fill="#b45309">53%</text>
+<text class="label-sm" x="276" y="376" text-anchor="middle" font-weight="700">Mythos</text>
+<text class="muted" x="276" y="394" text-anchor="middle" font-weight="700">Preview</text>
+<circle class="fade-in d2" cx="276" cy="318.6" r="6.5" fill="#0f7b6c" stroke="#ffffff" stroke-width="2"/>
+<text class="label-sm" x="276" y="340.6" text-anchor="middle" font-weight="700" fill="#0b5c51">49%</text>
+<circle class="fade-in d3" cx="276" cy="247.8" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+<text class="muted" x="276" y="234.8" text-anchor="middle" font-weight="700" fill="#b45309">67%</text>
+<text class="label-sm" x="398" y="376" text-anchor="middle" font-weight="700">Mythos 5 /</text>
+<text class="muted" x="398" y="394" text-anchor="middle" font-weight="700">Fable 5</text>
+<circle class="fade-in d2" cx="398" cy="271.4" r="6.5" fill="#0f7b6c" stroke="#ffffff" stroke-width="2"/>
+<text class="label-sm" x="398" y="258.4" text-anchor="middle" font-weight="700" fill="#0b5c51">61%</text>
+<circle class="fade-in d3" cx="398" cy="271.4" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+<text class="muted" x="398" y="294.4" text-anchor="middle" font-weight="700" fill="#b45309">61%</text>
+<text class="label-sm" x="520" y="376" text-anchor="middle" font-weight="700">Opus 5.5</text>
+<circle class="fade-in d2" cx="520" cy="220.3" r="6.5" fill="#0f7b6c" stroke="#ffffff" stroke-width="2"/>
+<text class="label-sm" x="520" y="208.3" text-anchor="middle" font-weight="700" fill="#0b5c51">74%</text>
+<circle class="fade-in d3" cx="520" cy="302.9" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+<text class="muted" x="520" y="325.9" text-anchor="middle" font-weight="700" fill="#b45309">53%</text>
+<text class="label-sm" x="642" y="376" text-anchor="middle" font-weight="700">Mythos 5.2</text>
+<text class="muted" x="642" y="394" text-anchor="middle" font-weight="700">(early)</text>
+<circle class="fade-in d3" cx="642" cy="259.6" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+<text class="muted" x="642" y="246.60000000000002" text-anchor="middle" font-weight="700" fill="#b45309">64%</text>
+<text class="label-sm" x="764" y="376" text-anchor="middle" font-weight="700">Model 4</text>
+<circle class="fade-in d2" cx="764" cy="188.8" r="6.5" fill="#0f7b6c" stroke="#ffffff" stroke-width="2"/>
+<text class="label-sm" x="764" y="176.8" text-anchor="middle" font-weight="700" fill="#0b5c51">82%</text>
+<circle class="fade-in d3" cx="764" cy="208.5" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+<text class="muted" x="764" y="231.5" text-anchor="middle" font-weight="700" fill="#b45309">77%</text>
+<text class="label-sm" x="886" y="376" text-anchor="middle" font-weight="700">Model 7</text>
+<circle class="fade-in d2" cx="886" cy="177.0" r="6.5" fill="#0f7b6c" stroke="#ffffff" stroke-width="2"/>
+<text class="label-sm" x="886" y="165.0" text-anchor="middle" font-weight="700" fill="#0b5c51">85%</text>
+<circle class="fade-in d3" cx="886" cy="192.7" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+<text class="muted" x="886" y="215.7" text-anchor="middle" font-weight="700" fill="#b45309">81%</text>
+<line x1="560" y1="428" x2="594" y2="428" stroke="#0f7b6c" stroke-width="3.5"/>
+<text class="label-sm" x="602" y="433">最高推理努力（Max effort）</text>
+<line x1="795" y1="428" x2="829" y2="428" stroke="#d97706" stroke-width="3" stroke-dasharray="7,4"/>
+<text class="label-sm" x="837" y="433">No CoT</text>
+<text class="muted" x="36" y="433">資料：METR 實測（報告 p.62；32 題樣本小、誤差大）。</text>
+</svg>

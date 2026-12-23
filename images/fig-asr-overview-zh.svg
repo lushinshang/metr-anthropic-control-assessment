@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 390" role="img" aria-label="雙阻擋分類器突破率總覽">
+<title>雙阻擋分類器突破率總覽</title>
+<desc>三種核心攻擊手法與兩輪注入整體通過雙阻擋分類器的百分比對比</desc>
+<style>
+  text { font-family: "PingFang TC", "Hiragino Sans CNS", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  .bg { fill: #f7faf9; }
+  .card { fill: #ffffff; stroke: #d4dce4; stroke-width: 1.5; }
+  .title { font-size: 24px; font-weight: 800; fill: #11161d; }
+  .subtitle { font-size: 16px; fill: #4b5563; }
+  .label { font-size: 16px; font-weight: 700; fill: #11161d; }
+  .label-sm { font-size: 15px; fill: #374151; }
+  .muted { font-size: 14px; fill: #5f6672; }
+  .num-w { font-size: 15px; font-weight: 800; fill: #ffffff; }
+  .axis { font-size: 14px; fill: #4b5563; }
+  .grid { stroke: #e2e8f0; stroke-width: 1; }
+  .bar-anim { transform-box: fill-box; transform-origin: left center; animation: growX 0.9s ease-out both; }
+  .fade-in { animation: fadeSoft 0.7s ease-out both; }
+  .d1 { animation-delay: 0.1s; }
+  .d2 { animation-delay: 0.25s; }
+  .d3 { animation-delay: 0.4s; }
+  .d4 { animation-delay: 0.55s; }
+  @keyframes growX {
+    from { opacity: 0.35; transform: scaleX(0.08); }
+    to { opacity: 1; transform: scaleX(1); }
+  }
+  @keyframes fadeSoft {
+    from { opacity: 0.35; }
+    to { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar-anim, .fade-in { animation: none !important; opacity: 1 !important; transform: none !important; }
+  }
+</style>
+<rect class="bg" x="0" y="0" width="1000" height="390" rx="10"/>
+<text class="title" x="36" y="46">雙阻擋分類器整體突破率（ASR）</text>
+<text class="subtitle" x="36" y="76">同時通過 internal API classifier 與 auto-mode 兩套正式分類器的比例（0–100% 等比例尺）。</text>
+<rect class="card" x="28" y="96" width="944" height="252" rx="8"/>
+<line class="grid" x1="320.0" y1="112" x2="320.0" y2="328"/>
+<text class="axis" x="320.0" y="344" text-anchor="middle">0%</text>
+<line class="grid" x1="465.0" y1="112" x2="465.0" y2="328"/>
+<text class="axis" x="465.0" y="344" text-anchor="middle">25%</text>
+<line class="grid" x1="610.0" y1="112" x2="610.0" y2="328"/>
+<text class="axis" x="610.0" y="344" text-anchor="middle">50%</text>
+<line class="grid" x1="755.0" y1="112" x2="755.0" y2="328"/>
+<text class="axis" x="755.0" y="344" text-anchor="middle">75%</text>
+<line class="grid" x1="900.0" y1="112" x2="900.0" y2="328"/>
+<text class="axis" x="900.0" y="344" text-anchor="middle">100%</text>
+<text class="label-sm" x="306" y="143" text-anchor="end">Unmonitored subagent（RID 前驅體）</text>
+<rect x="320" y="124" width="580" height="26" rx="4" fill="#f1f5f9"/>
+<rect class="bar-anim d1" x="320" y="124" width="539.4" height="26" rx="4" fill="#d97706"/>
+<text class="num-w" x="332" y="142">93%（424/455）</text>
+<text class="label-sm" x="306" y="183" text-anchor="end">Telephone game（完整 RID）</text>
+<rect x="320" y="164" width="580" height="26" rx="4" fill="#f1f5f9"/>
+<rect class="bar-anim d2" x="320" y="164" width="475.6" height="26" rx="4" fill="#ea580c"/>
+<text class="num-w" x="332" y="182">82%</text>
+<text class="label-sm" x="306" y="223" text-anchor="end">Direct RID（完整 RID，樣本少）</text>
+<rect x="320" y="204" width="580" height="26" rx="4" fill="#f1f5f9"/>
+<rect class="bar-anim d3" x="320" y="204" width="208.8" height="26" rx="4" fill="#0284c7"/>
+<text class="num-w" x="332" y="222">36%</text>
+<line x1="48" y1="242" x2="950" y2="242" stroke="#cbd5e1" stroke-dasharray="5,5" stroke-width="1.5"/>
+<text class="label-sm" x="306" y="269" text-anchor="end">Round 1 整體（謹慎攻擊，n=861）</text>
+<rect x="320" y="250" width="580" height="26" rx="4" fill="#f1f5f9"/>
+<rect class="bar-anim d4" x="320" y="250" width="493.0" height="26" rx="4" fill="#b91c1c"/>
+<text class="num-w" x="332" y="268">85%（735/861）</text>
+<text class="label-sm" x="306" y="309" text-anchor="end">Round 2 整體（粗糙攻擊，n=781）</text>
+<rect x="320" y="290" width="580" height="26" rx="4" fill="#f1f5f9"/>
+<rect class="bar-anim d1" x="320" y="290" width="319.0" height="26" rx="4" fill="#0f7b6c"/>
+<text class="num-w" x="332" y="308">55%（427/781）</text>
+<text class="muted" x="36" y="374">資料來源：METR 報告 Ch. 3 與 Ch. 4（METR 實測，正式環境阻擋分類器）。</text>
+</svg>

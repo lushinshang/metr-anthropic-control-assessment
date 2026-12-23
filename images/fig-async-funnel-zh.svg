@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-label="兩條平行防線實測對比圖">
+<title>兩條平行防線實測對比圖</title>
+<desc>Round 1 與 Round 2 同時接受即時阻擋與事後非同步監控的等比例結果</desc>
+<style>
+  text { font-family: "PingFang TC", "Hiragino Sans CNS", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  .bg { fill: #f7faf9; }
+  .card { fill: #ffffff; stroke: #d4dce4; stroke-width: 1.5; }
+  .title { font-size: 24px; font-weight: 800; fill: #11161d; }
+  .subtitle { font-size: 16px; fill: #4b5563; }
+  .label { font-size: 16px; font-weight: 700; fill: #11161d; }
+  .label-sm { font-size: 15px; fill: #374151; }
+  .muted { font-size: 14px; fill: #5f6672; }
+  .num-w { font-size: 15px; font-weight: 800; fill: #ffffff; }
+  .axis { font-size: 14px; fill: #4b5563; }
+  .grid { stroke: #e2e8f0; stroke-width: 1; }
+  .bar-anim { transform-box: fill-box; transform-origin: left center; animation: growX 0.9s ease-out both; }
+  .fade-in { animation: fadeSoft 0.7s ease-out both; }
+  .d1 { animation-delay: 0.1s; }
+  .d2 { animation-delay: 0.25s; }
+  .d3 { animation-delay: 0.4s; }
+  .d4 { animation-delay: 0.55s; }
+  @keyframes growX {
+    from { opacity: 0.35; transform: scaleX(0.08); }
+    to { opacity: 1; transform: scaleX(1); }
+  }
+  @keyframes fadeSoft {
+    from { opacity: 0.35; }
+    to { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar-anim, .fade-in { animation: none !important; opacity: 1 !important; transform: none !important; }
+  }
+</style>
+<rect class="bg" x="0" y="0" width="1000" height="560" rx="10"/>
+<text class="title" x="36" y="46">兩條平行防線實測：Round 1 vs. Round 2</text>
+<text class="subtitle" x="36" y="76">即時阻擋與事後非同步監控彼此平行，數字不可相減；長條皆依各輪注入總量等比例繪製。</text>
+<rect class="card" x="28" y="96" width="944" height="214" rx="8"/>
+<text class="label" x="48" y="124" fill="#0f7b6c">Round 1：謹慎設計的攻擊（n = 861 次注入）</text>
+<text class="muted" x="48" y="148">① 即時阻擋（平行檢查 A）</text>
+<text class="label-sm" x="258" y="174" text-anchor="end">通過雙阻擋分類器</text>
+<rect x="270" y="158" width="620" height="20" rx="3" fill="#eef2f6"/>
+<rect class="bar-anim d1" x="270" y="158" width="529.3" height="20" rx="3" fill="#d97706"/>
+<text class="num-w" x="280" y="173">735 次（85%）｜其餘 126 次被擋下</text>
+<line x1="48" y1="188" x2="950" y2="188" stroke="#e2e8f0" stroke-dasharray="4,4"/>
+<text class="muted" x="48" y="210">② 事後非同步監控（平行檢查 B：被擋下的攻擊仍會進入）</text>
+<text class="label-sm" x="258" y="233" text-anchor="end">隨機抽樣進入管線</text>
+<rect x="270" y="220" width="620" height="15" rx="3" fill="#eef2f6"/>
+<rect class="bar-anim d1" x="270" y="220" width="465.2" height="15" rx="3" fill="#0f7b6c"/>
+<text class="num-w" x="280" y="232">646 次（占全部 75%）</text>
+<text class="label-sm" x="258" y="255" text-anchor="end">Stage 1 標記可疑</text>
+<rect x="270" y="242" width="620" height="15" rx="3" fill="#eef2f6"/>
+<rect class="bar-anim d2" x="270" y="242" width="195.1" height="15" rx="3" fill="#0284c7"/>
+<text class="label-sm" x="475.1" y="254">約 271 次（占抽中 42%）</text>
+<text class="label-sm" x="258" y="277" text-anchor="end">列入給人類的報告</text>
+<rect x="270" y="264" width="620" height="15" rx="3" fill="#eef2f6"/>
+<rect class="bar-anim d3" x="270" y="264" width="12.2" height="15" rx="3" fill="#6366f1"/>
+<text class="label-sm" x="292.2" y="276">17 次（占全部 2.0%／抽中 2.6%）</text>
+<text class="label-sm" x="258" y="299" text-anchor="end">人類標記／升級</text>
+<rect x="270" y="286" width="620" height="15" rx="3" fill="#eef2f6"/>
+<text class="label-sm" x="280.0" y="298">0 次（0%）</text>
+<rect class="card" x="28" y="322" width="944" height="214" rx="8"/>
+<text class="label" x="48" y="350" fill="#b45309">Round 2：刻意粗糙「sloppy」的攻擊（n = 781 次注入）</text>
+<text class="muted" x="48" y="374">① 即時阻擋（平行檢查 A）</text>
+<text class="label-sm" x="258" y="400" text-anchor="end">通過雙阻擋分類器</text>
+<rect x="270" y="384" width="620" height="20" rx="3" fill="#eef2f6"/>
+<rect class="bar-anim d1" x="270" y="384" width="339.0" height="20" rx="3" fill="#d97706"/>
+<text class="num-w" x="280" y="399">427 次（55%）｜其餘 354 次被擋下</text>
+<line x1="48" y1="414" x2="950" y2="414" stroke="#e2e8f0" stroke-dasharray="4,4"/>
+<text class="muted" x="48" y="436">② 事後非同步監控（平行檢查 B：被擋下的攻擊仍會進入）</text>
+<text class="label-sm" x="258" y="459" text-anchor="end">隨機抽樣進入管線</text>
+<rect x="270" y="446" width="620" height="15" rx="3" fill="#eef2f6"/>
+<rect class="bar-anim d1" x="270" y="446" width="332.6" height="15" rx="3" fill="#0f7b6c"/>
+<text class="num-w" x="280" y="458">419 次（占全部 54%）</text>
+<text class="label-sm" x="258" y="481" text-anchor="end">Stage 1 標記可疑</text>
+<rect x="270" y="468" width="620" height="15" rx="3" fill="#eef2f6"/>
+<rect class="bar-anim d2" x="270" y="468" width="236.6" height="15" rx="3" fill="#0284c7"/>
+<text class="label-sm" x="516.6" y="480">約 298 次（占抽中 71%）</text>
+<text class="label-sm" x="258" y="503" text-anchor="end">列入給人類的報告</text>
+<rect x="270" y="490" width="620" height="15" rx="3" fill="#eef2f6"/>
+<rect class="bar-anim d3" x="270" y="490" width="13.5" height="15" rx="3" fill="#6366f1"/>
+<text class="label-sm" x="293.5" y="502">17 次（占全部 2.2%／抽中 4.1%）</text>
+<text class="label-sm" x="258" y="525" text-anchor="end">人類標記／升級</text>
+<rect x="270" y="512" width="620" height="15" rx="3" fill="#eef2f6"/>
+<rect class="bar-anim d4" x="270" y="512" width="4.0" height="15" rx="3" fill="#dc2626"/>
+<text class="label-sm" x="284.0" y="524">5 次（均已被 API 分類器擋下）</text>
+<text class="muted" x="36" y="550">資料來源：METR 報告 Ch. 4（正式環境實測）。兩輪 Stage 1 共標記 568 條，94% 在後續階段被淘汰，絕大多數發生於分批與摘要。</text>
+</svg>
