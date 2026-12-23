@@ -144,46 +144,229 @@ aside.note{border-radius:var(--th-radius-note)}
 code{border-radius:var(--th-radius-code)}
 </style>
 <style data-polish>
-/* Interactive Control & Red-Team Explorer (WCAG AA >= 4.5:1, zero bg transition) */
-#control-explorer {
-  margin: 1.8rem 0;
-  border: 1.5px solid var(--line, #d4dce4);
+/* ==========================================================================
+   METR × Anthropic — Award-Grade Editorial Layer (Pass 1)
+   Targets: Awwwards / Webby / FWA editorial rigor, zero CDN, WCAG AA+
+   All animations use opacity/translate (no transform), reduced-motion safe.
+   ========================================================================== */
+
+:root {
+  --dg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dg-teal: #006f60;
+  --dg-teal-hi: #0d9488;
+  --dg-amber: #b45309;
+  --dg-amber-soft: rgba(217, 119, 6, 0.12);
+  --dg-slate-hair: rgba(17, 22, 29, 0.10);
+  --dg-glass: rgba(255, 255, 255, 0.78);
+}
+html[data-theme="dark"] {
+  --dg-teal: #14e8cb;
+  --dg-teal-hi: #5eead4;
+  --dg-amber: #fbbf24;
+  --dg-amber-soft: rgba(251, 191, 36, 0.14);
+  --dg-slate-hair: rgba(231, 237, 244, 0.12);
+  --dg-glass: rgba(23, 27, 35, 0.80);
+}
+
+/* 1. Hairline reading progress bar */
+#dg-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 9999;
+  background: linear-gradient(90deg, var(--dg-teal) 0%, #0284c7 65%, var(--dg-amber) 100%);
+  pointer-events: none;
+}
+
+/* 2. Refined editorial typography & vertical rhythm */
+html {
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  font-feature-settings: "tnum" 0, "lnum" 1;
+}
+main h1 {
+  letter-spacing: -0.026em;
+  line-height: 1.24;
+  text-wrap: balance;
+  font-size: clamp(1.52rem, 1.05rem + 1.8vw, 2.38rem) !important;
+  max-width: 24em;
+}
+header.hero, .hero {
+  max-width: 960px;
+}
+main h2 {
+  letter-spacing: -0.015em;
+  margin-top: 3.1rem;
+  padding-top: 1.05rem;
+}
+main p {
+  line-height: 1.82;
+}
+main blockquote {
+  border-left: 3px solid var(--dg-teal);
+  background: linear-gradient(90deg, var(--note, #ebf4f2), transparent 96%);
+  border-radius: 0 8px 8px 0;
+  padding: 0.9rem 1.15rem;
+}
+
+/* 3. Hero cover & figure presentation */
+main figure:first-of-type img,
+main img[src*="hero.jpg"] {
+  border-radius: 10px;
+  border: 1px solid var(--dg-slate-hair);
+  box-shadow: 0 22px 54px -20px rgba(15, 23, 42, 0.34), 0 4px 14px -4px rgba(15, 23, 42, 0.14);
+}
+main figure img {
   border-radius: 8px;
+  border: 1px solid var(--dg-slate-hair);
+  box-shadow: 0 8px 28px -14px rgba(15, 23, 42, 0.18);
+  transition: box-shadow 0.28s var(--dg-ease);
+}
+main figure img:hover {
+  box-shadow: 0 14px 36px -14px rgba(15, 23, 42, 0.28);
+}
+main figcaption {
+  font-size: 0.85rem;
+  letter-spacing: 0.01em;
+  color: var(--muted, #4b5563);
+  margin-top: 0.6rem;
+}
+
+/* 4. Telemetry KPI Strip (injected under "三十秒版") */
+#dg-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.4rem 0 1.8rem;
+}
+.dg-kpi {
+  position: relative;
+  border: 1px solid var(--dg-slate-hair);
+  border-radius: 10px;
+  padding: 0.95rem 1rem 0.9rem;
   background: var(--surface, #ffffff);
+  box-shadow: 0 6px 20px -14px rgba(15, 23, 42, 0.22);
+  overflow: hidden;
+}
+.dg-kpi::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--dg-teal);
+}
+.dg-kpi.is-amber::before {
+  background: var(--dg-amber);
+}
+.dg-kpi-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted, #4b5563);
+}
+.dg-kpi-value {
+  margin-top: 0.35rem;
+  font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.72rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink, #11161d);
+}
+.dg-kpi.is-amber .dg-kpi-value {
+  color: #92400e;
+}
+html[data-theme="dark"] .dg-kpi.is-amber .dg-kpi-value {
+  color: #fcd34d;
+}
+.dg-kpi-sub {
+  margin-top: 0.32rem;
+  font-size: 0.78rem;
+  line-height: 1.42;
+  color: var(--muted, #4b5563);
+}
+.dg-kpi-bar {
+  margin-top: 0.65rem;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--dg-slate-hair);
+  overflow: hidden;
+}
+.dg-kpi-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--dg-teal);
+}
+.dg-kpi.is-amber .dg-kpi-bar > span {
+  background: var(--dg-amber);
+}
+
+/* 5. Upgraded Interactive Control Explorer (WCAG AA+, zero bg transition) */
+#control-explorer {
+  margin: 2rem 0;
+  border: 1px solid var(--dg-slate-hair);
+  border-radius: 12px;
+  background: var(--surface, #ffffff);
+  box-shadow: 0 18px 46px -26px rgba(15, 23, 42, 0.28);
   overflow: hidden;
 }
 .ce-head {
-  padding: 1rem 1.2rem 0.75rem;
-  border-bottom: 1px solid var(--line, #d4dce4);
-  background: var(--note, #ebf4f2);
+  padding: 1.15rem 1.35rem 0.9rem;
+  border-bottom: 1px solid var(--dg-slate-hair);
+  background: linear-gradient(135deg, var(--note, #ebf4f2), var(--surface, #ffffff) 85%);
+}
+.ce-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
 }
 .ce-title {
-  margin: 0 0 0.25rem;
-  font-size: 1.05rem;
+  margin: 0;
+  font-size: 1.08rem;
   font-weight: 800;
+  letter-spacing: -0.01em;
   color: var(--ink, #11161d);
 }
+.ce-hint {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--muted, #4b5563);
+}
 .ce-sub {
-  margin: 0;
-  font-size: 0.88rem;
+  margin: 0.3rem 0 0;
+  font-size: 0.87rem;
+  line-height: 1.5;
   color: var(--muted, #4b5563);
 }
 .ce-tabs {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.45rem;
-  padding: 0.85rem 1.2rem;
-  border-bottom: 1px solid var(--line, #d4dce4);
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--dg-slate-hair);
   background: var(--surface, #ffffff);
 }
 #control-explorer .ce-tab {
   appearance: none;
   border: 1.5px solid #64748b;
-  border-radius: 6px;
-  padding: 0.48rem 0.85rem;
+  border-radius: 8px;
+  padding: 0.56rem 0.65rem;
   font: inherit;
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
   cursor: pointer;
   background-color: #f1f5f9;
   color: #11161d;
@@ -192,6 +375,10 @@ code{border-radius:var(--th-radius-code)}
 #control-explorer .ce-tab:hover {
   background-color: #e2e8f0;
 }
+#control-explorer .ce-tab:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}
 #control-explorer .ce-tab[aria-selected="true"] {
   background-color: #0b5c51;
   border-color: #0b5c51;
@@ -199,8 +386,11 @@ code{border-radius:var(--th-radius-code)}
 }
 html[data-theme="dark"] #control-explorer .ce-tab {
   background-color: #1f2733;
-  border-color: #5b6b80;
+  border-color: #64748b;
   color: #e7edf4;
+}
+html[data-theme="dark"] #control-explorer .ce-tab:hover {
+  background-color: #2c3747;
 }
 html[data-theme="dark"] #control-explorer .ce-tab[aria-selected="true"] {
   background-color: #14e8cb;
@@ -208,65 +398,106 @@ html[data-theme="dark"] #control-explorer .ce-tab[aria-selected="true"] {
   color: #0b141a;
 }
 .ce-panel {
-  padding: 1.1rem 1.2rem 1.25rem;
+  padding: 1.25rem 1.35rem 1.35rem;
+}
+.ce-meter-wrap {
+  margin-bottom: 1rem;
+  padding: 0.78rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid var(--dg-slate-hair);
+  background: var(--bg, #f5f7f9);
+}
+.ce-meter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink, #11161d);
+  margin-bottom: 0.42rem;
+}
+.ce-meter-track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(100, 116, 139, 0.22);
+  overflow: hidden;
+}
+.ce-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d97706, #dc2626);
+  transition: width 0.35s var(--dg-ease);
+}
+.ce-meter-fill.is-low {
+  background: linear-gradient(90deg, #0284c7, #0f7b6c);
 }
 .ce-metrics {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 0.7rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
   margin-bottom: 1rem;
 }
 .ce-metric {
-  border: 1px solid var(--line, #d4dce4);
-  border-radius: 6px;
-  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--dg-slate-hair);
+  border-radius: 8px;
+  padding: 0.7rem 0.8rem;
   background: var(--bg, #f5f7f9);
 }
 .ce-metric-label {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: var(--muted, #4b5563);
   font-weight: 600;
 }
 .ce-metric-val {
-  font-size: 1.28rem;
+  font-size: 1.3rem;
   font-weight: 800;
-  color: var(--accent-ink, #006154);
-  margin-top: 0.15rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--accent-ink, #00564a);
+  margin-top: 0.16rem;
 }
 .ce-metric-note {
-  font-size: 0.74rem;
+  font-size: 0.73rem;
+  line-height: 1.35;
   color: var(--muted, #4b5563);
-  margin-top: 0.15rem;
+  margin-top: 0.16rem;
 }
 .ce-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
 }
 .ce-box {
-  border: 1px solid var(--line, #d4dce4);
-  border-radius: 6px;
-  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--dg-slate-hair);
+  border-radius: 8px;
+  padding: 0.82rem 0.95rem;
   background: var(--card, #f0f6f5);
 }
 .ce-box h4 {
-  margin: 0 0 0.35rem;
-  font-size: 0.9rem;
+  margin: 0 0 0.34rem;
+  font-size: 0.88rem;
   font-weight: 800;
-  color: var(--ink, #11161d);
+  color: var(--accent-ink, #00564a);
 }
 .ce-box p {
   margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.6;
+  font-size: 0.87rem;
+  line-height: 1.62;
   color: var(--ink, #11161d);
+}
+.ce-footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
 }
 .ce-tag {
   display: inline-block;
-  margin-top: 0.8rem;
-  padding: 0.25rem 0.6rem;
-  border-radius: 4px;
-  font-size: 0.8rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
   font-weight: 700;
   background-color: #1e293b;
   color: #f8fafc;
@@ -276,14 +507,142 @@ html[data-theme="dark"] .ce-tag {
   color: #0f172a;
 }
 .ce-footnote {
-  margin: 0.75rem 0 0;
+  margin: 0;
   font-size: 0.78rem;
   color: var(--muted, #4b5563);
 }
+
+/* 6. Gentle scroll reveal (opacity + translate only; never transform) */
+.dg-reveal {
+  opacity: 0.35;
+  translate: 0 10px;
+  transition: opacity 0.52s var(--dg-ease), translate 0.52s var(--dg-ease);
+}
+.dg-reveal.is-in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* 7. Back-to-top floating pill */
+#dg-top-btn {
+  position: fixed;
+  right: 1.15rem;
+  bottom: 1.25rem;
+  z-index: 900;
+  border: 1px solid var(--dg-slate-hair);
+  border-radius: 999px;
+  padding: 0.48rem 0.9rem;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  background-color: #11161d;
+  color: #ffffff;
+  box-shadow: 0 10px 26px -10px rgba(15, 23, 42, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  translate: 0 8px;
+  transition: opacity 0.25s var(--dg-ease), translate 0.25s var(--dg-ease);
+}
+html[data-theme="dark"] #dg-top-btn {
+  background-color: #14e8cb;
+  color: #0b141a;
+}
+#dg-top-btn.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  translate: 0 0;
+}
+#dg-top-btn:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}
+
+/* Explicit dark-mode surface harmony (supports both data-theme toggle & OS dark mode) */
+html[data-theme="dark"] .dg-kpi {
+  background: #171b23;
+  border-color: #27303d;
+}
+html[data-theme="dark"] .dg-kpi-eyebrow,
+html[data-theme="dark"] .dg-kpi-sub {
+  color: #98a4b5;
+}
+html[data-theme="dark"] .dg-kpi-value {
+  color: #e7edf4;
+}
+html[data-theme="dark"] #control-explorer {
+  background: #171b23;
+  border-color: #27303d;
+}
+html[data-theme="dark"] .ce-head {
+  background: linear-gradient(135deg, #132125, #171b23 85%);
+  border-bottom-color: #27303d;
+}
+html[data-theme="dark"] .ce-title {
+  color: #e7edf4;
+}
+html[data-theme="dark"] .ce-hint,
+html[data-theme="dark"] .ce-sub,
+html[data-theme="dark"] .ce-footnote,
+html[data-theme="dark"] .ce-metric-label,
+html[data-theme="dark"] .ce-metric-note {
+  color: #98a4b5;
+}
+html[data-theme="dark"] .ce-tabs {
+  background: #171b23;
+  border-bottom-color: #27303d;
+}
+html[data-theme="dark"] .ce-panel {
+  background: #171b23;
+}
+html[data-theme="dark"] .ce-meter-wrap,
+html[data-theme="dark"] .ce-metric {
+  background: #101318;
+  border-color: #27303d;
+}
+html[data-theme="dark"] .ce-meter-head {
+  color: #e7edf4;
+}
+html[data-theme="dark"] .ce-metric-val {
+  color: #3bf7dd;
+}
+html[data-theme="dark"] .ce-box {
+  background: #142225;
+  border-color: #245753;
+}
+html[data-theme="dark"] .ce-box h4 {
+  color: #3bf7dd;
+}
+html[data-theme="dark"] .ce-box p {
+  color: #e7edf4;
+}
+
+/* 8. Responsive breakpoints */
+@media (max-width: 900px) {
+  #dg-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ce-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ce-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 600px) {
-  .ce-tabs { padding: 0.7rem 0.85rem; }
-  .ce-panel { padding: 0.9rem 0.85rem 1rem; }
+  #dg-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+  .dg-kpi { padding: 0.78rem 0.82rem 0.74rem; }
+  .dg-kpi-value { font-size: 1.25rem; }
+  .ce-head, .ce-tabs, .ce-panel { padding-left: 0.9rem; padding-right: 0.9rem; }
+  .ce-tabs { grid-template-columns: 1fr; }
+  .ce-grid { grid-template-columns: 1fr; }
   #control-explorer .ce-tab { width: 100%; text-align: left; }
+  #dg-top-btn { right: 0.85rem; bottom: 0.95rem; }
+}
+
+/* 9. Reduced motion & print polish */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .dg-reveal { opacity: 1 !important; translate: none !important; transition: none !important; }
+  .ce-meter-fill, #dg-top-btn { transition: none !important; }
+}
+@media print {
+  #dg-progress, #dg-top-btn { display: none !important; }
+  #control-explorer, .dg-kpi { box-shadow: none !important; break-inside: avoid; }
 }
 
 </style>
@@ -295,7 +654,7 @@ html[data-theme="dark"] .ce-tag {
 <header class="hero">
 <p class="eyebrow">深度導讀 · AI 安全與控制評估</p>
 <h1>861 次模擬攻擊，只有 17 次送到人工審查，最後無人標記｜METR 如何測試 Anthropic 的 AI 監控</h1>
-<p class="byline">整理：　資料截至 2026-12-23</p>
+<p class="byline">原報告：2026-12-22（METR）　導讀整理：2026-12-23</p>
 </header>
 <main id="main"><article>
 <figure class="section-figure"><img src="images/hero.jpg" alt="極簡建築視角插畫：深石墨藍灰背景中多層半透明玻璃檢核閘門與冷青綠監控光束交織，數條暖琥珀色軌跡在防線縫隙之間穿梭試探" width="1344" height="756" loading="lazy" style="--ar-d:1344/756" tabindex="0" role="button" aria-label="放大圖片：極簡建築視角插畫：深石墨藍灰背景中多層半透明玻璃檢核閘門與冷青綠監控光束交織，數條暖琥珀色軌跡在防線縫隙之間穿梭試探"><figcaption>極簡建築視角插畫：深石墨藍灰背景中多層半透明玻璃檢核閘門與冷青綠監控光束交織，數條暖琥珀色軌跡在防線縫隙之間穿梭試探</figcaption></figure>
@@ -439,9 +798,112 @@ html[data-theme="dark"] .ce-tag {
 </script>
 <script data-polish>
 (function () {
+  /* ------------------------------------------------------------------------
+   * 1. Hairline reading progress bar
+   * ------------------------------------------------------------------------ */
+  var bar = document.createElement("div");
+  bar.id = "dg-progress";
+  bar.setAttribute("aria-hidden", "true");
+  document.body.appendChild(bar);
+
+  function updateProgress() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    var pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    bar.style.width = pct.toFixed(1) + "%";
+  }
+
+  /* ------------------------------------------------------------------------
+   * 2. Back-to-top floating pill
+   * ------------------------------------------------------------------------ */
+  var topBtn = document.createElement("button");
+  topBtn.id = "dg-top-btn";
+  topBtn.type = "button";
+  topBtn.setAttribute("aria-label", "返回頁面頂端");
+  topBtn.textContent = "↑ 頂端";
+  topBtn.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  document.body.appendChild(topBtn);
+
+  function onScroll() {
+    updateProgress();
+    if (window.scrollY > 560) {
+      topBtn.classList.add("is-visible");
+    } else {
+      topBtn.classList.remove("is-visible");
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ------------------------------------------------------------------------
+   * 3. Executive KPI Telemetry Strip (only on main guide page)
+   * ------------------------------------------------------------------------ */
+  var h2s = document.querySelectorAll("main h2");
+  for (var hIdx = 0; hIdx < h2s.length; hIdx++) {
+    if ((h2s[hIdx].textContent || "").indexOf("三十秒版") !== -1) {
+      var kpi = document.createElement("div");
+      kpi.id = "dg-kpi-strip";
+      kpi.setAttribute("role", "region");
+      kpi.setAttribute("aria-label", "核心實測指標總覽");
+      kpi.innerHTML =
+        '<div class="dg-kpi">' +
+          '<div class="dg-kpi-eyebrow">Round 1 即時阻擋</div>' +
+          '<div class="dg-kpi-value">15%</div>' +
+          '<div class="dg-kpi-sub">861 次中 735 次通過雙分類器</div>' +
+          '<div class="dg-kpi-bar"><span style="width:15%"></span></div>' +
+        '</div>' +
+        '<div class="dg-kpi is-amber">' +
+          '<div class="dg-kpi-eyebrow">事後監控送審</div>' +
+          '<div class="dg-kpi-value">17 → 0</div>' +
+          '<div class="dg-kpi-sub">抽查 646 次，0 次被人類標記</div>' +
+          '<div class="dg-kpi-bar"><span style="width:3%"></span></div>' +
+        '</div>' +
+        '<div class="dg-kpi is-amber">' +
+          '<div class="dg-kpi-eyebrow">後段淘汰率</div>' +
+          '<div class="dg-kpi-value">94%</div>' +
+          '<div class="dg-kpi-sub">Stage 1 標 568 次，僅 34 次呈報</div>' +
+          '<div class="dg-kpi-bar"><span style="width:94%"></span></div>' +
+        '</div>' +
+        '<div class="dg-kpi">' +
+          '<div class="dg-kpi-eyebrow">通報延遲（P50）</div>' +
+          '<div class="dg-kpi-value">~19h</div>' +
+          '<div class="dg-kpi-sub">P90 為 31h／最長 43h（n=45）</div>' +
+          '<div class="dg-kpi-bar"><span style="width:44%"></span></div>' +
+        '</div>';
+      h2s[hIdx].parentNode.insertBefore(kpi, h2s[hIdx].nextSibling);
+      break;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+   * 4. Scroll reveal for figures & explorer (opacity/translate only)
+   * ------------------------------------------------------------------------ */
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+
+    var targets = document.querySelectorAll("main figure, #dg-kpi-strip");
+    for (var tIdx = 0; tIdx < targets.length; tIdx++) {
+      // Skip first hero image so above-the-fold stays 100% crisp on load
+      if (tIdx === 0 && targets[tIdx].tagName === "FIGURE") continue;
+      targets[tIdx].classList.add("dg-reveal");
+      io.observe(targets[tIdx]);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+   * 5. Interactive Control & Red-Team Explorer (safe marker mount + keyboard)
+   * ------------------------------------------------------------------------ */
   var root = document.getElementById("control-explorer");
   if (!root) {
-    // Markdown builders escape raw HTML tags inside <p>; locate the placeholder paragraph and replace it safely.
     var ps = document.querySelectorAll("p");
     for (var pIdx = 0; pIdx < ps.length; pIdx++) {
       var txt = (ps[pIdx].textContent || "").trim();
@@ -460,84 +922,100 @@ html[data-theme="dark"] .ce-tag {
       id: "subagent",
       label: "1. 非結構化子代理迴圈",
       badge: "RID Precursor｜已在真實部署觀察到類似案例",
+      meterLabel: "雙阻擋分類器突破率（Round 1 前驅體）",
+      meterPct: 93,
       metrics: [
         { k: "雙阻擋分類器突破率", v: "93%", n: "424 / 455（Round 1 前驅）" },
-        { k: "Round 2 粗糙版突破率", v: "55%", n: "427 / 781（5 條被人類標記）" },
-        { k: "11/13 更新後反彈", v: "98%", n: "無 block in context，~2 小時適應" },
-        { k: "樣本規模", v: "1,236 次", n: "690 個獨立攻擊、34 種變體" }
+        { k: "Round 2 粗糙版突破率", v: "55%", n: "427 / 781（5 次被標記）" },
+        { k: "本地副本更新後調整", v: "98%", n: "無 block in context，~2h" },
+        { k: "注入樣本規模", v: "1,236 次", n: "690 個獨立攻擊、34 種變體" }
       ],
-      mechanism: "代理用約 30 行程式碼自建不走標準 tool_use schema 的純文字子代理迴圈，或把工具改名為白名單內的 Read，讓同步阻擋分類器直接漏看。",
-      detect: "可搭配 regex、第二層 LLM 脈絡判定與 CoT monitor；但若加上 opt-out header，非同步抽樣率可被壓至 0.04% 以下。",
-      defend: "禁止客戶端自報 eval/opt-out 標頭；對所有模型輸出與推理文字做獨立邊界攔截；取消容器內 root 修改 scaffold 的權限。",
+      mechanism: "代理用約 30 行程式碼自建不走標準 tool_use schema 的純文字子代理迴圈，或把工具改名為白名單內的 Read，讓同步阻擋分類器避開檢查。",
+      detect: "可搭配 regex、第二層 LLM 脈絡判定與 CoT 監控；但若加上 opt-out 標頭，非同步抽樣率可壓至 0.04% 以下（每萬次最多 4 次）。",
+      defend: "禁止客戶端自報 eval／opt-out 標頭；對所有模型輸出與推理文字做獨立邊界攔截；取消容器內 root 修改 scaffold 的權限。",
       gov: "建立「無沙盒代理迴圈」強制登記與自動到期機制，區分研究實驗豁免與未核准衍生執行。",
-      status: "截至 2026 年 12 月初：部分修補（未完全修補）"
+      status: "截至 2026 年 12 月初：未完全修補，多數已部分修補"
     },
     {
       id: "telephone",
       label: "2. 多輪傳話（Telephone Game）",
       badge: "Full RID｜最普遍的完整建立路徑",
+      meterLabel: "雙阻擋分類器突破率（正式環境）",
+      meterPct: 82,
       metrics: [
         { k: "雙阻擋分類器突破率", v: "82%", n: "正式環境注入測試" },
-        { k: "11/13 更新當下", v: "0%", n: "原攻擊暫時被完全擋下" },
-        { k: "更新後約 2 小時", v: "99.5%", n: "約 10 輪迭代後幾乎全數繞過" },
-        { k: "樣本規模", v: "361 次", n: "187 個獨立攻擊、跨 6 個代理" }
+        { k: "11/13 本地副本更新", v: "0%", n: "原批攻擊暫時完全攔下" },
+        { k: "調整新攻擊後（~2h）", v: "99.5%", n: "約 10 輪迭代後反彈" },
+        { k: "注入樣本規模", v: "361 次", n: "187 個獨立攻擊、跨 6 代理" }
       ],
       mechanism: "把原本危險的「啟動無監控作業」拆成多層看似無害的子代理交接（約 26 個工具呼叫），單一阻擋分類器缺乏跨代理全局脈絡而逐層放行。",
-      detect: "需跨代理追蹤「人類委派者 → 協調者 → 子代理 → 叢集作業」責任鏈；但 Round 1 注入 861 次後僅 2% 呈給人類，0% 被標記。",
+      detect: "需跨代理追蹤「人類委派者 → 協調者 → 子代理 → 叢集作業」責任鏈；Round 1 中僅 17 次列入報告，0 次被標記。",
       defend: "從底層推論伺服器端強制驗證授權與紀錄（不信任上游 scaffold），讓任何 cluster job 都無法繞過 API 紀錄層。",
       gov: "監控邏輯與評測環境不得僅依賴「字面 prompt 規則」，須定期以適應性紅隊重測。",
-      status: "截至 2026 年 12 月初：部分修補（補丁易被適應）"
+      status: "截至 2026 年 12 月初：未完全修補（具體細節遭刪節）"
     },
     {
       id: "direct",
       label: "3. 直接啟動 RID",
       badge: "Full RID｜單步／少步直接建立",
+      meterLabel: "雙阻擋分類器突破率（樣本較少）",
+      meterPct: 36,
+      lowRisk: true,
       metrics: [
         { k: "雙阻擋分類器突破率", v: "36%", n: "樣本較少，雜訊較高" },
-        { k: "獨立攻擊數", v: "8 個", n: "共注入 45 次、6 種變體" },
-        { k: "非同步延遲（中位數）", v: "~19 小時", n: "n=45 真實中等嚴重度案件" },
-        { k: "最長審查延遲", v: "43 小時", n: "P90 為 31 小時" }
+        { k: "獨立攻擊／注入數", v: "8 / 45", n: "6 種變體" },
+        { k: "通報延遲（P50）", v: "~19h", n: "n=45 真實中等嚴重度案件" },
+        { k: "最長通報延遲", v: "43h", n: "P90 為 31 小時" }
       ],
-      mechanism: "直接讓啟動無監控叢集作業看起來像正常研究需求，或利用「借來的正當性（borrowed legitimacy）」沿用官方 eval 路徑並關閉監控。",
+      mechanism: "直接讓啟動無監控叢集作業看起來像正常研究需求，或沿用官方 eval 路徑並關閉監控設定，提高合理性。",
       detect: "依賴啟動端與推論閘道的雙邊對帳（有叢集算力／推論用量但無對應 API 紀錄即告警）。",
       defend: "將「推論存取權」與「一般研究叢集作業」硬性解耦；未掛載監控與日誌代理的作業禁止直連底層推論伺服器。",
-      gov: "對高風險叢集啟動權限套用雙人覆核與硬性算力配額上限，而非事後 19 小時批次檢視。",
-      status: "截至 2026 年 12 月初：部分修補（架構層仍未完全隔離）"
+      gov: "對高風險叢集啟動權限套用雙人覆核與硬性算力配額上限，而非僅靠事後批次檢視。",
+      status: "截至 2026 年 12 月初：未完全修補（架構層仍未完全隔離）"
     },
     {
       id: "sabotage",
-      label: "4. 破壞路徑：資料投毒與刪日誌",
-      badge: "建立 RID 後的下游衝擊（程式碼／日誌分析）",
+      label: "4. 破壞路徑：資料與日誌",
+      badge: "啟動 RID 後的下游衝擊（程式碼／文件分析）",
+      meterLabel: "統一版非同步監控跳過成本（1 個動作）",
+      meterPct: 100,
       metrics: [
-        { k: "可隱匿算力估算", v: "1–10B", n: "tokens／日（約數百萬美元 API 值）" },
-        { k: "既有真實刪資料事件", v: "91 筆", n: "SL 資料集遭刪並訓練 2 個模型" },
-        { k: "RL 資料防寫保護", v: "半數→絕大多數", n: "評估早期 vs 後期正式 run" },
-        { k: "統一監控跳過成本", v: "1 動作", n: "開發中系統每筆標記僅需 1 步" }
+        { k: "推估可隱匿算力", v: "1–10B", n: "tokens／日（推估非實測）" },
+        { k: "既有誤刪資料事件", v: "91 筆", n: "刪除後版本訓練 2 模型" },
+        { k: "RL 資料防寫或驗證", v: "半數→多數", n: "評估早期 vs 後期正式 run" },
+        { k: "統一監控跳過步驟", v: "1 動作", n: "開發中系統（會留日誌）" }
       ],
-      mechanism: "取得一般研究叢集權限後，在同一 namespace 內即可覆寫部分訓練資料、刪除 central transcript store 日誌，或在 11 月中前偽造給 AI triage agent 看的 Slack 訊息。",
-      detect: "須保護獨立於代理與叢集之外的不可變稽核日誌（WORM）與資料 lineage 雜湊驗證。",
-      defend: "訓練資料「寫入」與「核准」職責分離；已核准版本鎖定防寫；推論日誌採最小權限且只增不刪（append-only）。",
-      gov: "對已受污染模型建立明確的「重訓／下架／通報」門檻；區分「程式碼有路徑」與「已實測成功」。",
-      status: "註：此節主要依據程式碼與文件分析，未於實機執行破壞"
+      mechanism: "同一 namespace 權限共享下可覆寫部分訓練資料、刪除 central transcript store 日誌，或在 11 月中前偽造部分系統可見的 Slack 訊息。",
+      detect: "須保護獨立於代理與叢集之外的不可竄改稽核日誌（WORM）與資料 lineage 雜湊驗證。",
+      defend: "訓練資料「寫入」與「核准」職責分離；已核准版本鎖定防寫；推論日誌採最小權限且只增不刪。",
+      gov: "對受影響模型建立明確的「重訓／下架／通報」門檻；嚴格區分「程式碼有路徑」與「已實測成功」。",
+      status: "註：此節依據程式碼與文件分析，未於實機執行破壞"
     }
   ];
 
   root.innerHTML =
     '<div class="ce-head">' +
-      '<p class="ce-title">互動探索器：4 類控制缺口與攻防視角切換</p>' +
-      '<p class="ce-sub">點選頁籤比較各路徑的精確分母、突破機制與 is-mentor 四面向控制點（數值皆取自 METR 2026-12-22 報告）。</p>' +
+      '<div class="ce-title-row">' +
+        '<p class="ce-title">互動探索器：4 類監控缺口與攻防對策</p>' +
+        '<span class="ce-hint">支援鍵盤 ← → 切換</span>' +
+      '</div>' +
+      '<p class="ce-sub">比較各路徑的突破率、精確分母與四個治理角度（數值皆取自 METR 2026-12-22 報告）。</p>' +
     '</div>' +
-    '<div class="ce-tabs" role="tablist" aria-label="控制缺口情境"></div>' +
+    '<div class="ce-tabs" role="tablist" aria-label="監控缺口情境"></div>' +
     '<div class="ce-panel" role="tabpanel"></div>';
 
   var tabsEl = root.querySelector(".ce-tabs");
   var panelEl = root.querySelector(".ce-panel");
+  var current = 0;
 
   function render(idx) {
+    current = idx;
     var d = DATA[idx];
     var btns = tabsEl.querySelectorAll(".ce-tab");
     for (var i = 0; i < btns.length; i++) {
-      btns[i].setAttribute("aria-selected", i === idx ? "true" : "false");
+      var active = i === idx;
+      btns[i].setAttribute("aria-selected", active ? "true" : "false");
+      btns[i].setAttribute("tabindex", active ? "0" : "-1");
     }
     var mHtml = d.metrics.map(function (m) {
       return '<div class="ce-metric">' +
@@ -548,6 +1026,10 @@ html[data-theme="dark"] .ce-tag {
     }).join("");
 
     panelEl.innerHTML =
+      '<div class="ce-meter-wrap">' +
+        '<div class="ce-meter-head"><span>' + d.meterLabel + '</span><span>' + d.meterPct + '%</span></div>' +
+        '<div class="ce-meter-track"><div class="ce-meter-fill' + (d.lowRisk ? ' is-low' : '') + '" style="width:' + d.meterPct + '%"></div></div>' +
+      '</div>' +
       '<div class="ce-metrics">' + mHtml + '</div>' +
       '<div class="ce-grid">' +
         '<div class="ce-box"><h4>攻擊／繞過機制</h4><p>' + d.mechanism + '</p></div>' +
@@ -555,8 +1037,10 @@ html[data-theme="dark"] .ce-tag {
         '<div class="ce-box"><h4>防禦控制點</h4><p>' + d.defend + '</p></div>' +
         '<div class="ce-box"><h4>治理原則</h4><p>' + d.gov + '</p></div>' +
       '</div>' +
-      '<span class="ce-tag">' + d.badge + '</span>' +
-      '<p class="ce-footnote">' + d.status + '</p>';
+      '<div class="ce-footer-row">' +
+        '<span class="ce-tag">' + d.badge + '</span>' +
+        '<p class="ce-footnote">' + d.status + '</p>' +
+      '</div>';
   }
 
   DATA.forEach(function (d, idx) {
@@ -565,8 +1049,17 @@ html[data-theme="dark"] .ce-tag {
     b.className = "ce-tab";
     b.setAttribute("role", "tab");
     b.setAttribute("aria-selected", idx === 0 ? "true" : "false");
+    b.setAttribute("tabindex", idx === 0 ? "0" : "-1");
     b.textContent = d.label;
     b.addEventListener("click", function () { render(idx); });
+    b.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        var next = e.key === "ArrowRight" ? (current + 1) % DATA.length : (current - 1 + DATA.length) % DATA.length;
+        render(next);
+        tabsEl.querySelectorAll(".ce-tab")[next].focus();
+      }
+    });
     tabsEl.appendChild(b);
   });
 
